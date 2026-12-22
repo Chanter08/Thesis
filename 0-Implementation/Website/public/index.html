@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football predictions</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Football predictions</h1>
+  <p>The chance of each result in Europe's five major leagues, from a neural network trained on bookmakers' odds.</p>
+</header>
+<main>
+  <div class="filters" role="group" aria-label="League" id="filters"></div>
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <section aria-labelledby="h-up">
+    <h2 id="h-up">Upcoming matches</h2>
+    <ul class="key" aria-hidden="true"><li class="h">Home win</li><li class="d">Draw</li><li class="a">Away win</li></ul>
+    <div id="upcoming"></div>
+  </section>
+
+  <section aria-labelledby="h-rec">
+    <h2 id="h-rec">Track record</h2>
+    <p>Share of results called correctly, always taking the likeliest outcome. Live predictions are stored before kick-off and never changed. The backtest was worked out later, by models that had seen only earlier seasons.</p>
+    <div id="record"></div>
+    <details><summary>Season by season</summary><div id="seasons" class="scroll"></div></details>
+  </section>
+
+  <section aria-labelledby="h-res">
+    <h2 id="h-res">Latest results</h2>
+    <div id="recent"></div>
+  </section>
+</main>
+<footer>
+  <p>The model does about as well as backing the bookmakers' favourite, and no better. It will not make money, and nothing here is betting advice.</p>
+  <p>Results and odds from <a href="https://www.football-data.co.uk/">football-data.co.uk</a>. <span id="updated"></span></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

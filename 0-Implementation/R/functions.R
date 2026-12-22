@@ -1,5 +1,5 @@
 # Shared code for the odds study. Replaces the 432 copy-pasted scripts of 2019.
-suppressPackageStartupMessages({library(C50); library(nnet)})
+library(nnet)   # C50 is also needed, but only for the tree models
 
 LEAGUES <- data.frame(
   folder = c("BPL", "Bundesliga", "La Liga", "Ligue 1", "Serie A"),
@@ -21,7 +21,7 @@ current_season <- function(today = Sys.Date()) {
 # ---- Reading ---------------------------------------------------------------
 # football-data.co.uk files: some quoted fields ("Barry, N"), rows longer than
 # the header, trailing blank rows, and dates as dd/mm/yy or dd/mm/yyyy.
-read_raw <- function(path) {
+read_raw <- function(path, played = TRUE) {
   lines <- readLines(path, warn = FALSE, encoding = "latin1")
   lines <- iconv(lines, "latin1", "ASCII", sub = "")
   # Commas inside quotes are not separators; left in, they shift the odds columns.
@@ -37,7 +37,8 @@ read_raw <- function(path) {
   m <- t(vapply(cells[-1], function(r) trimws(r[k]), character(length(k))))
   d <- as.data.frame(m, stringsAsFactors = FALSE)
   names(d) <- header[k]
-  d <- d[d$FTR %in% OUTCOMES, , drop = FALSE]
+  # The fixtures file has the same layout but no results yet.
+  d <- d[if (played) d$FTR %in% OUTCOMES else d$HomeTeam != "", , drop = FALSE]
   d$Date <- parse_date(d$Date)
   d
 }
@@ -110,7 +111,7 @@ check_split <- function(date, s) {
 
 # ---- Models: each returns a function(x) giving an n x 3 probability matrix --
 fit_tree <- function(x, y, trials) {
-  m <- C5.0(as.data.frame(x), factor(y, OUTCOMES), trials = trials)   # not "trails"
+  m <- C50::C5.0(as.data.frame(x), factor(y, OUTCOMES), trials = trials)   # not "trails"
   function(new) predict(m, as.data.frame(new), type = "prob")[, OUTCOMES, drop = FALSE]
 }
 

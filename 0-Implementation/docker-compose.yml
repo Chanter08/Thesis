@@ -1,0 +1,14 @@
+services:
+  football:
+    build: .
+    image: football-predictions
+    restart: unless-stopped
+    ports:
+      - "8080:8080"        # change the first number to use another port
+    environment:
+      UPDATE_HOURS: 6
+    volumes:
+      - state:/state       # database, downloads and the prediction record
+
+volumes:
+  state:

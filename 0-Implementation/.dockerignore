@@ -1,0 +1,5 @@
+*
+!R/functions.R
+!Data/Raw/*_*.csv
+Data/Raw/elo_snapshots.csv
+!Website

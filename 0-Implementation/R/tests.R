@@ -14,7 +14,7 @@ ok("overlapping split is rejected",
 set.seed(1); x <- matrix(rnorm(2000), 400, dimnames = list(NULL, letters[1:5]))
 y <- sample(OUTCOMES, 400, TRUE)
 y2 <- ifelse(x[, 1] + rnorm(400) > .4, "H", ifelse(x[, 2] + rnorm(400) > 0, "D", "A"))
-ok("boosting uses more than one tree", C5.0(as.data.frame(x), factor(y2), trials = 100)$trials[["Actual"]] > 1)
+ok("boosting uses more than one tree", C50::C5.0(as.data.frame(x), factor(y2), trials = 100)$trials[["Actual"]] > 1)
 acc <- score(fit_nn(x[1:200, ], y[1:200])(x[201:400, ]), y[201:400])[["accuracy"]]
 ok("network scores near chance on noise", acc < 0.45)
 
