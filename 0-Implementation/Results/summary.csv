@@ -1,0 +1,31 @@
+"scope","elo","model","tests","matches","accuracy","se","brier","rps","train_accuracy"
+"forward",FALSE,"Bookmaker favourite",105,37766,0.5322,0.0026,0.58,0.1963,NA
+"forward",FALSE,"Always home",105,37766,0.4519,0.0026,0.6446,0.2271,NA
+"forward",FALSE,"Tree",105,37766,0.5249,0.0026,0.6027,0.2062,0.5318
+"forward",FALSE,"Boosted tree",105,37766,0.5246,0.0026,0.6722,0.2328,0.5316
+"forward",FALSE,"Neural net",105,37766,0.5315,0.0026,0.5807,0.1965,0.528
+"forward",TRUE,"Bookmaker favourite",105,37766,0.5322,0.0026,0.58,0.1963,NA
+"forward",TRUE,"Always home",105,37766,0.4519,0.0026,0.6446,0.2271,NA
+"forward",TRUE,"Tree",105,37766,0.5237,0.0026,0.6035,0.2062,0.5353
+"forward",TRUE,"Boosted tree",105,37766,0.5237,0.0026,0.6756,0.2342,0.5346
+"forward",TRUE,"Neural net",105,37766,0.5281,0.0026,0.5823,0.1972,0.53
+"within, leagues pooled",FALSE,"Bookmaker favourite",26,18060,0.534,0.0037,0.579,0.1968,NA
+"within, leagues pooled",FALSE,"Always home",26,18060,0.4607,0.0037,0.6413,0.2263,NA
+"within, leagues pooled",FALSE,"Tree",26,18060,0.4702,0.0037,0.7434,0.2528,0.7546
+"within, leagues pooled",FALSE,"Boosted tree",26,18060,0.4795,0.0037,0.7091,0.2423,0.8352
+"within, leagues pooled",FALSE,"Neural net",26,18060,0.4253,0.0037,0.9198,0.3103,0.9567
+"within, leagues pooled",TRUE,"Bookmaker favourite",26,18060,0.534,0.0037,0.579,0.1968,NA
+"within, leagues pooled",TRUE,"Always home",26,18060,0.4607,0.0037,0.6413,0.2263,NA
+"within, leagues pooled",TRUE,"Tree",26,18060,0.4568,0.0037,0.7706,0.2622,0.7763
+"within, leagues pooled",TRUE,"Boosted tree",26,18060,0.4742,0.0037,0.7024,0.2398,0.8695
+"within, leagues pooled",TRUE,"Neural net",26,18060,0.4291,0.0037,0.9145,0.3089,0.9558
+"within, per league",FALSE,"Bookmaker favourite",130,18239,0.5331,0.0037,0.5793,0.1968,NA
+"within, per league",FALSE,"Always home",130,18239,0.4607,0.0037,0.6425,0.2266,NA
+"within, per league",FALSE,"Tree",130,18239,0.4426,0.0037,0.7669,0.2621,0.774
+"within, per league",FALSE,"Boosted tree",130,18239,0.4516,0.0037,0.7103,0.242,0.9042
+"within, per league",FALSE,"Neural net",130,18239,0.4426,0.0037,0.7777,0.2623,0.9236
+"within, per league",TRUE,"Bookmaker favourite",130,18239,0.5331,0.0037,0.5793,0.1968,NA
+"within, per league",TRUE,"Always home",130,18239,0.4607,0.0037,0.6425,0.2266,NA
+"within, per league",TRUE,"Tree",130,18239,0.4331,0.0037,0.7938,0.2705,0.7999
+"within, per league",TRUE,"Boosted tree",130,18239,0.4466,0.0037,0.7039,0.2389,0.9448
+"within, per league",TRUE,"Neural net",130,18239,0.4431,0.0037,0.7805,0.2632,0.9296
