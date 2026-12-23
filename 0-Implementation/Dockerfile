@@ -7,6 +7,9 @@ WORKDIR /app
 COPY R/functions.R R/
 COPY Data/Raw/ Data/Raw/
 COPY Website/ Website/
+# Git on Windows may check files out with CRLF line endings, which break the script.
+RUN sed -i 's/\r$//' Website/entrypoint.sh Website/nginx.conf Website/schema.sql Website/*.R R/*.R \
+ && chmod +x Website/entrypoint.sh
 RUN useradd --system --uid 10001 site && mkdir /state && chown site /state
 USER site
 VOLUME /state
