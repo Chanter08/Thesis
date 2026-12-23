@@ -4,7 +4,7 @@ services:
     image: football-predictions
     restart: unless-stopped
     ports:
-      - "8080:8080"        # change the first number to use another port
+      - "${PORT:-8090}:8080"   # set PORT in a file called .env; 8080 is inside the container
     environment:
       UPDATE_HOURS: 6
     volumes:

@@ -4,40 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Football predictions</title>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#14683a">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Football predictions</h1>
-  <p>The chance of each result in Europe's five major leagues, from a neural network trained on bookmakers' odds.</p>
+<header class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Football predictions</h1>
+      <p>The chance of each result in Europe's five major leagues, from a neural network trained on bookmakers' odds.</p>
+    </div>
+    <div class="filters" role="group" aria-label="League" id="filters"></div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="feature" id="feature" hidden>
+      <div class="board">
+        <svg id="pitch" viewBox="0 0 1050 680" aria-hidden="true"></svg>
+      </div>
+      <div class="tie">
+        <p class="when" id="f-when"></p>
+        <h2 id="f-teams"></h2>
+        <dl id="f-odds"></dl>
+        <p class="note" id="f-note"></p>
+      </div>
+    </div>
+  </div>
 </header>
 <main>
-  <div class="filters" role="group" aria-label="League" id="filters"></div>
-  <p id="notice" class="notice" role="status" hidden></p>
-
-  <section aria-labelledby="h-up">
+  <section class="wrap" aria-labelledby="h-up">
     <h2 id="h-up">Upcoming matches</h2>
-    <ul class="key" aria-hidden="true"><li class="h">Home win</li><li class="d">Draw</li><li class="a">Away win</li></ul>
     <div id="upcoming"></div>
   </section>
-
-  <section aria-labelledby="h-rec">
-    <h2 id="h-rec">Track record</h2>
-    <p>Share of results called correctly, always taking the likeliest outcome. Live predictions are stored before kick-off and never changed. The backtest was worked out later, by models that had seen only earlier seasons.</p>
-    <div id="record"></div>
-    <details><summary>Season by season</summary><div id="seasons" class="scroll"></div></details>
+  <section class="record" aria-labelledby="h-rec">
+    <div class="wrap">
+      <h2 id="h-rec">Track record</h2>
+      <div class="cols">
+        <div>
+          <p>How often the likeliest outcome came in, over <b id="r-n"></b> past matches. Each was predicted by a model that had seen only earlier seasons.</p>
+          <div id="r-bars"></div>
+          <div class="live" id="r-live"></div>
+        </div>
+        <figure>
+          <figcaption>Correct results by season</figcaption>
+          <svg id="chart" role="img" aria-label="Correct results by season for the model, the favourite and always picking the home team. The figures are in the table below."></svg>
+        </figure>
+      </div>
+      <details><summary>Figures for every season</summary><div id="seasons"></div></details>
+    </div>
   </section>
-
-  <section aria-labelledby="h-res">
+  <section class="wrap" aria-labelledby="h-res">
     <h2 id="h-res">Latest results</h2>
     <div id="recent"></div>
   </section>
 </main>
 <footer>
-  <p>The model does about as well as backing the bookmakers' favourite, and no better. It will not make money, and nothing here is betting advice.</p>
-  <p>Results and odds from <a href="https://www.football-data.co.uk/">football-data.co.uk</a>. <span id="updated"></span></p>
+  <div class="wrap">
+    <p>The model does about as well as backing the bookmakers' favourite, and no better. It will not make money, and nothing here is betting advice.</p>
+    <p>Results and odds from <a href="https://www.football-data.co.uk/">football-data.co.uk</a>. <span id="updated"></span></p>
+  </div>
 </footer>
+<script src="kits.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

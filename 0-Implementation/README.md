@@ -30,9 +30,11 @@ Docker, on any server:
 
     git clone -b claude/charming-babbage-oyas1e https://github.com/Chanter08/Thesis.git
     cd Thesis/0-Implementation
+    echo "PORT=8090" > .env          # any free port; 8090 is also the default
     docker compose up -d --build
 
-Open `http://<server>:8080`. The first start builds the database, which takes about
+Open `http://<server>:8090`, or whichever port you chose. To change it later, edit
+`.env` and run `docker compose up -d` again; the data is kept. The first start builds the database, which takes about
 a minute; the page fills in by itself. After that it refreshes every six hours
 (`UPDATE_HOURS` in `docker-compose.yml`). The server needs access to football-data.co.uk.
 
@@ -49,6 +51,8 @@ a minute; the page fills in by itself. After that it refreshes every six hours
   computed afterwards by models that saw only earlier seasons.
 - **Fixtures** appear at the source a few days before each round, so the list is
   empty in between. If the server is down for that whole time, the round is missed.
+- **Shirts** are generic drawings in club colours, set in `Website/public/kits.js`.
+  Unlisted clubs get a white one. The font is Barlow (SIL Open Font License).
 - **Public use:** the page has no HTTPS or login. Put it behind a reverse proxy such
   as Caddy, and check the source's terms and your local gambling rules first.
 
